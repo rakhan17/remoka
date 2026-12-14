@@ -4,7 +4,7 @@ export const PresenceStatusSchema = z.enum(["online", "offline", "unknown"]);
 export type PresenceStatus = z.infer<typeof PresenceStatusSchema>;
 
 export const PresenceSnapshotSchema = z.object({
-  userId: z.string().regex(/^\\d+$/),
+  userId: z.string().regex(/^\d+$/),
   status: PresenceStatusSchema,
   observedAt: z.string().datetime(),
   source: z.string(),
